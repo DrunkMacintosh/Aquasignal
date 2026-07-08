@@ -8,7 +8,7 @@ import {
   useDistrictPermeability,
   useDistrictSatellite,
 } from '../../api/hooks.js';
-import { Sparkle, ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { trendFromHistory } from '../../lib/risk.js';
 import { adminUnitNoun } from '../../lib/adminUnits.js';
 import AlertSubscribe from '../AlertSubscribe.jsx';
@@ -18,6 +18,7 @@ import { Button, MicroLabel, RiskScoreCard } from '../ui';
 import SatelliteObservations from '../SatelliteObservations.jsx';
 import Sparkline from '../Sparkline.jsx';
 import { PanelSkeleton } from '../Skeletons.jsx';
+import AdvisorCta from './AdvisorCta.jsx';
 import PermeabilityCard from './PermeabilityCard.jsx';
 import SectionTitle from './SectionTitle.jsx';
 
@@ -57,14 +58,7 @@ export default function DistrictDetails({ name, onPlanWithAi, onSeeHistory }) {
       )}
 
       {advisorConfig.data?.enabled && onPlanWithAi && (
-        <Button
-          variant="secondary"
-          fullWidth
-          onClick={onPlanWithAi}
-          className="border-water/40 bg-water/10 text-water hover:bg-water/15"
-        >
-          <Sparkle size={16} weight="fill" aria-hidden="true" /> Plan your water use with AI
-        </Button>
+        <AdvisorCta unitNoun={unitNoun} onClick={onPlanWithAi} />
       )}
 
       <section aria-label="6-month forecast">
