@@ -24,7 +24,7 @@ export default function SiteProfileForm({ need, district, isSubmitting, error, o
       </p>
       <p className="mt-1 text-xs text-ink-soft">
         Tell us about your site. We use it to calculate your own water figures and tailor the
-        plan — leave optional fields blank if unsure.
+        plan. Leave optional fields blank if unsure.
       </p>
 
       <form
@@ -48,7 +48,7 @@ export default function SiteProfileForm({ need, district, isSubmitting, error, o
             value={notes}
             maxLength={1000}
             rows={3}
-            placeholder="Anything important the questions above didn't cover — e.g. budget limits, recent well changes, local constraints."
+            placeholder="Anything important the questions above didn't cover, e.g. budget limits, recent well changes, local constraints."
             disabled={isSubmitting}
             onChange={(event) => setNotes(event.target.value)}
             className="mt-1 w-full resize-y rounded-lg border border-ink/15 bg-surface px-3 py-2 text-sm focus-visible:outline-water disabled:opacity-50"

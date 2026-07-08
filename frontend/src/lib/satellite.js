@@ -12,7 +12,7 @@ export const SATELLITE_VARIABLES = [
     source: 'GRACE satellite',
     unit: 'cm',
     precision: 1,
-    hint: 'vs the long-term normal — below 0 means less stored water than usual.',
+    hint: 'vs the long-term normal; below 0 means less stored water than usual.',
   },
   {
     key: 'sar_subsidence',
@@ -20,7 +20,7 @@ export const SATELLITE_VARIABLES = [
     source: 'Sentinel-1 radar',
     unit: 'dB',
     precision: 1,
-    hint: 'indirect clue for sinking or wet ground — not a measured sinking rate.',
+    hint: 'indirect clue for sinking or wet ground, not a measured sinking rate.',
   },
   {
     key: 'precipitation',
@@ -36,7 +36,7 @@ export const SATELLITE_VARIABLES = [
     source: 'ERA5-Land',
     unit: 'mm/mo',
     precision: 0,
-    hint: 'water the heat could pull from the land — above rainfall means the land dried.',
+    hint: 'water the heat could pull from the land; above rainfall means the land dried.',
   },
   {
     key: 'temperature',

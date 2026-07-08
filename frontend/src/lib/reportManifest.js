@@ -9,19 +9,29 @@
 // latter gets an "AI estimate" tag so users never mistake guidance for a
 // measurement). Keys must match the switch in ReportView.jsx.
 
-// Brand-aligned chart tokens (mirror tailwind.config.js — recharts needs raw
-// hex, not CSS classes). "Daylight Lab" theme: cool ink, electric cobalt water.
+// Brand-aligned chart tokens. recharts needs raw color strings, not CSS
+// classes, and the field-cartography theme is dual-mode — so the neutral/accent
+// tokens resolve live from the CSS variables in index.css (getters), falling
+// back to the light-theme hex under SSR/tests where there is no document.
+// Risk-band + categorical colors are a fixed contract and stay literal.
+function chartVar(name, alpha, fallback) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return fallback;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  if (!raw) return fallback;
+  return alpha == null ? `rgb(${raw})` : `rgb(${raw} / ${alpha})`;
+}
+
 export const CHART = {
-  ink: '#0B1F33',
-  inkSoft: '#46586C',
-  inkFaint: '#8493A6',
-  water: '#1F46E5',
-  waterDeep: '#1531B0',
-  waterWash: '#E9EDFF',
-  paper: '#E9EEF5',
-  surface: '#FBFCFE',
-  grid: 'rgba(11,31,51,0.08)',
-  axis: 'rgba(11,31,51,0.16)',
+  get ink() { return chartVar('--ink', null, '#0B1F33'); },
+  get inkSoft() { return chartVar('--ink-soft', null, '#46586C'); },
+  get inkFaint() { return chartVar('--ink-faint', null, '#8493A6'); },
+  get water() { return chartVar('--water', null, '#1F46E5'); },
+  get waterDeep() { return chartVar('--water-deep', null, '#1531B0'); },
+  get waterWash() { return chartVar('--water-wash', null, '#E9EDFF'); },
+  get paper() { return chartVar('--paper', null, '#E9EEF5'); },
+  get surface() { return chartVar('--surface', null, '#FBFCFE'); },
+  get grid() { return chartVar('--ink', 0.1, 'rgba(11,31,51,0.08)'); },
+  get axis() { return chartVar('--ink', 0.2, 'rgba(11,31,51,0.16)'); },
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
   risk: { low: '#4CAF50', medium: '#FFC107', high: '#FF5722', critical: '#B71C1C' },
   // Categorical ramp for donut slices / driver bars — cool, cobalt-led hues
@@ -53,7 +63,7 @@ const SECTION = {
     key: 'waterBalance',
     source: 'grounded',
     title: 'Water balance',
-    caption: 'Recent precipitation vs. evapotranspiration — the pressure on recharge.',
+    caption: 'Recent precipitation vs. evapotranspiration: the pressure on recharge.',
   },
   recharge: {
     key: 'recharge',
@@ -92,7 +102,7 @@ export const REPORT_MANIFEST = {
         allocation: { title: 'Recommended irrigation budget' },
         waterBalance: {
           title: 'Seasonal water balance',
-          caption: 'Rainfall vs. crop water loss — when irrigation demand peaks.',
+          caption: 'Rainfall vs. crop water loss: when irrigation demand peaks.',
         },
       },
     ),

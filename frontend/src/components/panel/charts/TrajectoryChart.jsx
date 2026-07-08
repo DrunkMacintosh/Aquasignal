@@ -97,7 +97,7 @@ function TrajectoryTooltip({ active, payload }) {
         <strong className="font-mono">{value.toFixed(1)}</strong>
       </p>
       {row.observed == null && row.band && (
-        <p className="text-ink-soft">Range {row.band[0].toFixed(1)} – {row.band[1].toFixed(1)}</p>
+        <p className="text-ink-soft">Range {row.band[0].toFixed(1)} to {row.band[1].toFixed(1)}</p>
       )}
     </div>
   );

@@ -69,6 +69,6 @@ function Gauge({ metric, animate = false }) {
 }
 
 function formatNum(n) {
-  if (n == null) return '—';
+  if (n == null) return '-';
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }

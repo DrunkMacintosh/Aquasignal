@@ -3,6 +3,7 @@
 // AuthContext closes it automatically once a session exists; this component
 // owns only the overlay, escape/backdrop dismissal, and initial focus.
 import { useEffect, useRef } from 'react';
+import { X } from '@phosphor-icons/react';
 import AuthForms from './AuthForms.jsx';
 
 export default function AuthModal({ onClose }) {
@@ -32,15 +33,15 @@ export default function AuthModal({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Sign in to AquaSignal"
-        className="card corner-ticks relative max-h-[90vh] w-full max-w-sm overflow-y-auto p-6"
+        className="card relative max-h-[90vh] w-full max-w-sm overflow-y-auto p-6"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 rounded-md px-2 py-1 text-lg leading-none text-ink-soft transition-colors hover:bg-paper hover:text-ink"
+          className="absolute right-3 top-3 flex items-center rounded-md p-1.5 text-ink-soft transition-colors hover:bg-ink/[0.06] hover:text-ink"
         >
-          ×
+          <X size={18} weight="bold" aria-hidden="true" />
         </button>
         <AuthForms />
       </div>

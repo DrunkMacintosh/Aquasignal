@@ -78,7 +78,7 @@ function Comparison({ comparison }) {
         </BarChart>
       </ResponsiveContainer>
       <figcaption className="mt-1 text-[11px] text-ink-soft">
-        Calculated from your inputs using representative coefficients — refine with local figures.
+        Calculated from your inputs using representative coefficients. Refine with local figures.
       </figcaption>
     </figure>
   );
@@ -97,7 +97,7 @@ function CompTooltip({ active, payload, label, unit }) {
 }
 
 function formatValue(n) {
-  if (n == null || !Number.isFinite(n)) return '—';
+  if (n == null || !Number.isFinite(n)) return '-';
   return Number.isInteger(n)
     ? n.toLocaleString()
     : n.toLocaleString(undefined, { maximumFractionDigits: 1 });

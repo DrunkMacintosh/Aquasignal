@@ -374,7 +374,7 @@ function RiskTooltip({ tooltip, month }) {
           </div>
         ) : (
           <p className="mt-2 text-xs font-medium text-ink-soft">
-            No data — outside satellite coverage
+            No data, outside satellite coverage
           </p>
         )}
         <p className="microlabel mt-2">

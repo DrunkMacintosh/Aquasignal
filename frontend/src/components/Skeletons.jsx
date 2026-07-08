@@ -22,8 +22,8 @@ export function MapSkeleton() {
         className="absolute inset-y-0 left-0 w-1/2 animate-scan bg-gradient-to-r from-transparent via-water/12 to-transparent"
         aria-hidden="true"
       />
-      <div className="card corner-ticks flex items-center gap-3 px-5 py-3">
-        <span className="h-2.5 w-2.5 animate-glow-pulse rounded-full bg-water" aria-hidden="true" />
+      <div className="card flex items-center gap-3 px-5 py-3">
+        <span className="h-2.5 w-2.5 animate-live-pulse rounded-full bg-water" aria-hidden="true" />
         <span className="text-xs font-semibold tracking-[0.01em] text-ink-soft">
           Acquiring survey grid…
         </span>

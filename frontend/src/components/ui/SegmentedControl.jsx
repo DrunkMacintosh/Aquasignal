@@ -1,21 +1,21 @@
 /**
- * Segmented control for the map view switch (District/Province/City · Grid ·
- * Roads). Sized as a prominent bottom-centre "dynamic island" bar.
+ * Segmented control for the map view switch. Flat: a solid cobalt fill marks
+ * the active segment, hairline-separated on a single card surface.
  * options: [{ value, label }]
  */
 export default function SegmentedControl({ options, value, onChange, label }) {
   return (
-    <div className="card flex p-1.5" role="group" aria-label={label}>
+    <div className="card flex w-max gap-1 p-1" role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`rounded-[0.625rem] px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${
+          className={`shrink-0 whitespace-nowrap rounded px-4 py-2 text-sm font-semibold transition-colors duration-150 ${
             value === option.value
-              ? 'bg-gradient-to-b from-[#2a52f0] to-water text-white shadow-[0_6px_18px_-8px_rgba(31,70,229,0.7)]'
-              : 'text-ink-soft hover:bg-water-wash hover:text-water-deep'
+              ? 'bg-[#1f46e5] text-white'
+              : 'text-ink-soft hover:bg-ink/[0.06] hover:text-water-deep'
           }`}
         >
           {option.label}

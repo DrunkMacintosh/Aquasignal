@@ -1,6 +1,7 @@
 // Authenticated CSV/PDF downloads (the export endpoints require the bearer
 // token, so the files are fetched as blobs rather than via plain links).
 import { useState } from 'react';
+import { FilePdf, FileCsv } from '@phosphor-icons/react';
 import { downloadCsvFile, downloadPdfFile } from '../api/client.js';
 import { saveBlob } from '../lib/download.js';
 
@@ -15,7 +16,7 @@ export default function ExportButtons({ district }) {
       const { blob, filename } = await fetcher(district);
       saveBlob(blob, filename);
     } catch {
-      setError('Download failed — please try again.');
+      setError('Download failed. Please try again.');
     } finally {
       setBusy(null);
     }
@@ -31,7 +32,7 @@ export default function ExportButtons({ district }) {
           onClick={() => handleDownload('csv', downloadCsvFile)}
           aria-label={`Download ${district} risk data as CSV`}
         >
-          {busy === 'csv' ? 'Preparing…' : '⤓ Download CSV'}
+          {busy === 'csv' ? 'Preparing…' : <><FileCsv size={16} weight="bold" aria-hidden="true" /> Download CSV</>}
         </button>
         <button
           type="button"
@@ -40,7 +41,7 @@ export default function ExportButtons({ district }) {
           onClick={() => handleDownload('pdf', downloadPdfFile)}
           aria-label={`Download ${district} PDF report`}
         >
-          {busy === 'pdf' ? 'Preparing…' : '⤓ PDF Report'}
+          {busy === 'pdf' ? 'Preparing…' : <><FilePdf size={16} weight="bold" aria-hidden="true" /> PDF Report</>}
         </button>
       </div>
       {error && (

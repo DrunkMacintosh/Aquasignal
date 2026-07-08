@@ -4,6 +4,7 @@
 // component-local and resets when the panel switches district (parent keys this
 // by district name).
 import { useMemo, useState } from 'react';
+import { ArrowLeft } from '@phosphor-icons/react';
 import { useMutation } from '@tanstack/react-query';
 import { fetchAdvisorReport } from '../../api/client.js';
 import {
@@ -73,7 +74,7 @@ export default function AdvisorPlanner({ district }) {
           onClick={reset}
           className="underline-offset-2 hover:underline"
         >
-          ← Start a new plan
+          <ArrowLeft size={14} weight="bold" aria-hidden="true" /> Start a new plan
         </Button>
       </div>
     );

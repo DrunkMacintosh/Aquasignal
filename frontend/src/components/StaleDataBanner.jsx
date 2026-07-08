@@ -1,3 +1,4 @@
+import { Warning } from '@phosphor-icons/react';
 import Banner from './ui/Banner.jsx';
 
 /**
@@ -11,18 +12,18 @@ export default function StaleDataBanner({ updatedAt, onRetry }) {
     : null;
 
   return (
-    <Banner tone="warn" icon="⚠️" actions={
+    <Banner tone="warn" icon={<Warning size={16} weight="fill" />} actions={
       <button
         type="button"
         onClick={onRetry}
         aria-label="Retry loading latest data"
-        className="rounded-md border border-ink/15 bg-surface px-3 py-1 text-xs font-semibold hover:bg-paper"
+        className="rounded-md border border-ink/20 bg-surface px-3 py-1 text-xs font-semibold hover:bg-ink/[0.05]"
       >
         Retry
       </button>
     }>
       <p className="text-sm font-medium">
-        Data unavailable — showing last cached data
+        Data unavailable, showing last cached data
         {fetchedTime && <span className="text-ink-soft"> (fetched {fetchedTime})</span>}
       </p>
     </Banner>

@@ -46,7 +46,7 @@ export default function DistrictServices() {
       {district && (
         <>
           <section aria-label="Reports">
-            <SectionTitle>Reports for your supervisor</SectionTitle>
+            <SectionTitle>Reports to save or share</SectionTitle>
             <ExportButtons district={district} />
           </section>
 

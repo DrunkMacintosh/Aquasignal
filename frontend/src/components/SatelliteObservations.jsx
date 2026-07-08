@@ -31,7 +31,7 @@ export default function SatelliteObservations({ observations, isLoading, isError
         ))}
       </ul>
       <p className="border-t border-ink/10 bg-paper/60 px-3 py-1.5 text-[11px] text-ink-soft">
-        Raw sensor readings{latestMonth ? ` to ${formatMonth(latestMonth)}` : ''} — these feed
+        Raw sensor readings{latestMonth ? ` to ${formatMonth(latestMonth)}` : ''}. These feed
         the risk model, they are not the risk score.
       </p>
     </div>

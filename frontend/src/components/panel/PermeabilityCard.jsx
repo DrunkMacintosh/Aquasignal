@@ -55,12 +55,12 @@ export default function PermeabilityCard({ data, isLoading, isError }) {
               <span className="ml-1 text-[10px] font-normal text-ink-faint">mm-eq</span>
             </p>
           ) : (
-            <p className="text-xs text-ink-soft">—</p>
+            <p className="text-xs text-ink-soft">-</p>
           )}
         </div>
         {hasRecharge ? (
           <p className="mt-1 text-[11px] leading-snug text-ink-faint">
-            {cap(data.recharge_label)} — {data.net_infiltration_mm?.toFixed(0)} mm of net infiltration
+            {cap(data.recharge_label)}: {data.net_infiltration_mm?.toFixed(0)} mm of net infiltration
             (rain minus evapotranspiration{data.month ? `, ${formatMonth(data.month)}` : ''}) soaking
             through {data.permeability_class} ground. Relative indicator, not a measured recharge rate.
           </p>

@@ -100,7 +100,7 @@ function ForecastTooltip({ active, payload, label }) {
         Predicted: <strong className="font-mono">{row.predicted.toFixed(1)}</strong>
       </p>
       <p className="text-ink-soft">
-        Range {row.band[0].toFixed(1)} – {row.band[1].toFixed(1)}
+        Range {row.band[0].toFixed(1)} to {row.band[1].toFixed(1)}
       </p>
     </div>
   );

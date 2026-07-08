@@ -1,6 +1,7 @@
+import { TrendUp, TrendDown, ArrowRight } from '@phosphor-icons/react';
 import { NO_DATA_COLOR, RISK_BANDS, riskRampGradient } from '../../lib/risk.js';
 
-/** Survey-sheet style map key: a continuous ramp bar plus the named bands. */
+/** Map key: a continuous risk ramp plus the named bands and trend glyphs. */
 export default function RiskLegend() {
   return (
     <section className="card w-48 p-3" aria-label="Map legend: well-failure risk bands">
@@ -33,7 +34,7 @@ export default function RiskLegend() {
               <span className="text-xs font-semibold">{band.label}</span>
             </dt>
             <dd className="ml-auto font-mono text-[11px] text-ink-faint">
-              {band.min}–{band.max}
+              {band.min}-{band.max}
             </dd>
           </div>
         ))}
@@ -46,12 +47,23 @@ export default function RiskLegend() {
             />
             <span className="text-xs font-semibold">No data</span>
           </dt>
-          <dd className="ml-auto font-mono text-[11px] text-ink-faint">—</dd>
+          <dd className="ml-auto font-mono text-[11px] text-ink-faint">-</dd>
         </div>
       </dl>
-      <p className="mt-2.5 border-t border-ink/10 pt-2 text-[11px] leading-snug text-ink-soft">
-        Trend vs. 3 months ago: ↑ worsening · → stable · ↓ improving
-      </p>
+      <div className="mt-2.5 border-t border-ink/10 pt-2 text-[11px] leading-snug text-ink-soft">
+        <p className="mb-1">Trend vs. 3 months ago</p>
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
+          <span className="inline-flex items-center gap-1">
+            <TrendUp size={12} weight="bold" className="text-risk-high" aria-hidden="true" /> worsening
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <ArrowRight size={12} weight="bold" className="text-ink-faint" aria-hidden="true" /> stable
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <TrendDown size={12} weight="bold" className="text-risk-low" aria-hidden="true" /> improving
+          </span>
+        </div>
+      </div>
     </section>
   );
 }

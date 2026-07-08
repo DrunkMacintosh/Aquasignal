@@ -9,6 +9,7 @@ import {
   useDistrictSatellite,
 } from '../../api/hooks.js';
 import { formatMonth, trendAtMonth } from '../../lib/risk.js';
+import { ArrowLeft } from '@phosphor-icons/react';
 import { SATELLITE_VARIABLES } from '../../lib/satellite.js';
 import { ChartSkeleton, PanelSkeleton } from '../Skeletons.jsx';
 import { RiskScoreCard } from '../ui';
@@ -34,9 +35,9 @@ export default function MonthSnapshot({ name, month, onBack }) {
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-ink/10 px-2.5 py-1 text-xs font-semibold text-ink-soft transition-colors hover:bg-paper hover:text-ink focus-visible:outline-water"
+        className="inline-flex items-center gap-1.5 rounded-md border border-ink/15 px-2.5 py-1 text-xs font-semibold text-ink-soft transition-colors hover:bg-ink/[0.06] hover:text-ink focus-visible:outline-water"
       >
-        <span aria-hidden="true">←</span> Back to overview
+        <ArrowLeft size={14} weight="bold" aria-hidden="true" /> Back to overview
       </button>
 
       {history.isPending ? (
@@ -86,7 +87,7 @@ function MonthReadings({ observation, month, isLoading, isError }) {
   if (rows.length === 0) {
     return (
       <p className="text-sm text-ink-soft">
-        No satellite readings for {formatMonth(month)} — this month falls in a sensor gap.
+        No satellite readings for {formatMonth(month)}. This month falls in a sensor gap.
       </p>
     );
   }

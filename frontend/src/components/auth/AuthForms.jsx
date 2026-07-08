@@ -172,7 +172,7 @@ function AuthCard({ title, subtitle, switchPrompt, switchLabel, onSwitch, childr
         </button>
       </p>
       <p className="mt-5 border-t border-ink/10 pt-4 text-xs leading-relaxed text-ink-soft">
-        For your security, your session is held in memory only — it ends when this tab
+        For your security, your session is held in memory only. It ends when this tab
         closes or reloads, and you simply sign in again.
       </p>
     </div>
@@ -195,20 +195,20 @@ function FormError({ message }) {
 function signInErrorMessage(err) {
   const status = err?.response?.status;
   if (status === 401) return 'Invalid email or password.';
-  if (status === 429) return 'Too many attempts — please wait a minute and try again.';
+  if (status === 429) return 'Too many attempts. Please wait a minute and try again.';
   if (status === 422) return 'Please enter a valid email address and password.';
   return 'Cannot reach the AquaSignal server. Check your connection and try again.';
 }
 
 function registerErrorMessage(err) {
   const status = err?.response?.status;
-  if (status === 409) return 'An account with this email already exists — try signing in.';
+  if (status === 409) return 'An account with this email already exists. Try signing in.';
   if (status === 422) return 'Please check the email address and password requirements.';
-  if (status === 429) return 'Too many attempts — please wait a minute and try again.';
+  if (status === 429) return 'Too many attempts. Please wait a minute and try again.';
   // A reachable server without the route means it's running pre-registration
   // code — seen when the backend wasn't restarted after deployment.
   if (status === 404) {
-    return 'The server does not support registration yet — ask IT to update and restart the AquaSignal backend.';
+    return 'The server does not support registration yet. Ask IT to update and restart the AquaSignal backend.';
   }
   return 'Cannot reach the AquaSignal server. Check your connection and try again.';
 }

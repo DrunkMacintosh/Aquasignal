@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Warning } from '@phosphor-icons/react';
 import { useCriticalDistricts } from '../api/hooks.js';
 import Banner from './ui/Banner.jsx';
 
@@ -15,7 +16,7 @@ export default function AlertBanner({ onOpenDistrict }) {
   return (
     <Banner
       tone="critical"
-      icon="⚠"
+      icon={<Warning size={18} weight="fill" />}
       onDismiss={() => setDismissed(true)}
       dismissLabel="Dismiss critical risk banner"
       className="flex-wrap gap-x-3 gap-y-1"

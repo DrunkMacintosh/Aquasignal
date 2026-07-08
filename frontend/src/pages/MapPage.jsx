@@ -4,8 +4,10 @@
 // row, banners, legend, and toggle float above the map; the detail panel
 // docks right (desktop) or rises as a bottom sheet (mobile).
 import { lazy, Suspense, useState } from 'react';
+import { ArrowClockwise, SignOut, Sun, Moon, Hourglass, CaretDown } from '@phosphor-icons/react';
 import { useDistrictRiskMap, useRiskMap } from '../api/hooks.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useTheme } from '../lib/useTheme.js';
 import AlertBanner from '../components/AlertBanner.jsx';
 import { Banner, Button, Card, MicroLabel, RiskLegend, SegmentedControl } from '../components/ui';
 import RiskMap from '../components/Map.jsx';
@@ -86,7 +88,7 @@ export default function MapPage() {
 
       {/* Floating chrome above the map */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col gap-2 p-3 md:p-4">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2">
           <Brand />
           <StatusCard
             month={month}
@@ -108,14 +110,17 @@ export default function MapPage() {
       <div className="pointer-events-none absolute left-3 top-[4.75rem] z-10 flex animate-fade-up flex-col gap-2 [animation-delay:160ms] md:left-4 md:top-20 [&>*]:pointer-events-auto">
         {/* Every view now shows a risk choropleth (roads = districts over the
             street basemap), so the key is always relevant. */}
-        <RiskLegend />
+        <LegendPanel />
         <BasemapToggle value={basemap} onChange={changeBasemap} />
       </div>
 
       {/* View switcher floats centred at the bottom, dynamic-island style,
-          clear of the bottom-right zoom and attribution controls. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex animate-fade-up justify-center [animation-delay:240ms] md:bottom-6 [&>*]:pointer-events-auto">
-        <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={changeView} label="Map view" />
+          clear of the bottom-right zoom and attribution controls. On mobile it
+          hugs the safe width and scrolls horizontally instead of wrapping. */}
+      <div className="pointer-events-none absolute inset-x-3 bottom-4 z-10 flex animate-fade-up justify-center [animation-delay:240ms] md:bottom-6 [&>*]:pointer-events-auto">
+        <div className="max-w-full overflow-x-auto">
+          <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={changeView} label="Map view" />
+        </div>
       </div>
 
       {showHardError && <HardError error={active.error} onRetry={refresh} />}
@@ -129,12 +134,8 @@ export default function MapPage() {
 
 function Brand() {
   return (
-    <Card ticks padding="9px 15px" className="pointer-events-auto flex items-center gap-3 animate-fade-up">
-      <svg
-        viewBox="0 0 32 32"
-        className="h-7 w-7 drop-shadow-[0_2px_7px_rgba(31,70,229,0.5)]"
-        aria-hidden="true"
-      >
+    <Card padding="9px 14px" className="pointer-events-auto flex items-center gap-3 animate-fade-up">
+      <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
         <defs>
           <linearGradient id="brand-drop" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#1F46E5" />
@@ -147,26 +148,26 @@ function Brand() {
         <p className="font-display text-base font-bold leading-none tracking-tight">
           Aqua<span className="text-water">Signal</span>
         </p>
-        <MicroLabel className="mt-1 hidden sm:block">Groundwater survey · Mekong Delta</MicroLabel>
+        <MicroLabel className="mt-1 hidden font-normal sm:block">Groundwater survey · Mekong Delta</MicroLabel>
       </div>
     </Card>
   );
 }
 
-// Compact glass switch for the imagery basemap, docked under the legend.
+// Compact flat switch for the imagery basemap, docked under the legend.
 function BasemapToggle({ value, onChange }) {
   return (
-    <Card padding={5} className="flex w-48 gap-1" role="group" aria-label="Base map">
+    <Card padding={4} className="flex w-48 gap-1" role="group" aria-label="Base map">
       {BASEMAP_OPTIONS.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
+          className={`flex-1 rounded px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
             value === option.value
-              ? 'bg-gradient-to-b from-[#2a52f0] to-water text-white shadow-[0_4px_12px_-6px_rgba(31,70,229,0.7)]'
-              : 'text-ink-soft hover:bg-water-wash hover:text-water-deep'
+              ? 'bg-[#1f46e5] text-white'
+              : 'text-ink-soft hover:bg-ink/[0.06] hover:text-water-deep'
           }`}
         >
           {option.label}
@@ -176,30 +177,70 @@ function BasemapToggle({ value, onChange }) {
   );
 }
 
+// Legend is always open on desktop; on mobile it collapses to a compact ramp
+// with a toggle so it stops covering place labels.
+function LegendPanel() {
+  const [open, setOpen] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return !window.matchMedia('(max-width: 767px)').matches;
+  });
+  return (
+    <div className="pointer-events-auto">
+      <div className={open ? 'block' : 'hidden md:block'}>
+        <RiskLegend />
+      </div>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="card flex items-center gap-2 px-3 py-2 text-xs font-semibold text-ink-soft md:hidden"
+          aria-expanded="false"
+        >
+          <span className="h-2.5 w-16 rounded-full" style={{ backgroundImage: 'linear-gradient(90deg,#4CAF50,#FFC107,#FF5722,#B71C1C)' }} aria-hidden="true" />
+          Risk key
+          <CaretDown size={13} weight="bold" aria-hidden="true" />
+        </button>
+      )}
+      {open && (
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="mt-1 flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-ink-faint hover:text-ink-soft md:hidden"
+          aria-expanded="true"
+        >
+          Hide key
+        </button>
+      )}
+    </div>
+  );
+}
+
 function StatusCard({ month, updatedAt, isFetching, isAuthenticated, onRefresh, onSignIn, onSignOut }) {
   const fetchedTime = updatedAt
     ? new Date(updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : '—';
+    : '-';
 
   return (
-    <Card padding="8px 12px" className="pointer-events-auto flex items-center gap-2 animate-fade-up [animation-delay:90ms] sm:gap-3">
+    <Card padding="7px 10px" className="pointer-events-auto flex items-center gap-2 animate-fade-up [animation-delay:90ms]">
       <div className="hidden text-right sm:block">
         <p className="font-mono text-xs font-semibold tracking-tight">{month ? formatMonth(month) : 'No data'}</p>
-        <MicroLabel className="flex items-center justify-end gap-1.5">
+        <MicroLabel className="flex items-center justify-end gap-1.5 font-normal">
           <span
-            className="inline-block h-1.5 w-1.5 rounded-full bg-water animate-glow-pulse"
+            className="inline-block h-1.5 w-1.5 rounded-full bg-water animate-live-pulse"
             aria-hidden="true"
           />
           Synced {fetchedTime}
         </MicroLabel>
       </div>
-      <Button variant="secondary" size="sm" onClick={onRefresh} disabled={isFetching} aria-label="Refresh risk data">
-        <span className={isFetching ? 'inline-block animate-spin' : ''} aria-hidden="true">⟳</span>
-        {isFetching ? 'Updating…' : 'Refresh'}
+      <ThemeToggle />
+      <Button variant="secondary" size="sm" onClick={onRefresh} disabled={isFetching} aria-label="Refresh risk data" className="!px-2.5">
+        <ArrowClockwise size={15} weight="bold" className={isFetching ? 'animate-spin' : ''} aria-hidden="true" />
+        <span className="hidden sm:inline">{isFetching ? 'Updating…' : 'Refresh'}</span>
       </Button>
       {isAuthenticated ? (
         <Button variant="ghost" size="sm" onClick={onSignOut} aria-label="Sign out" className="!px-2">
-          Sign out
+          <SignOut size={15} weight="bold" aria-hidden="true" />
+          <span className="hidden sm:inline">Sign out</span>
         </Button>
       ) : (
         <Button variant="secondary" size="sm" onClick={onSignIn} aria-label="Sign in">
@@ -210,13 +251,28 @@ function StatusCard({ month, updatedAt, isFetching, isAuthenticated, onRefresh, 
   );
 }
 
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const isDark = theme === 'dark';
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      className="flex items-center rounded-md border border-ink/20 p-1.5 text-ink-soft transition-colors hover:border-water/50 hover:text-water-deep"
+    >
+      {isDark ? <Sun size={15} weight="bold" aria-hidden="true" /> : <Moon size={15} weight="bold" aria-hidden="true" />}
+    </button>
+  );
+}
+
 function SessionExpiryNotice({ onSignIn }) {
   return (
-    <Banner tone="warn" icon="⏳" actions={
+    <Banner tone="warn" icon={<Hourglass size={16} weight="bold" />} actions={
       <button
         type="button"
         onClick={onSignIn}
-        className="rounded-md border border-ink/15 bg-surface px-3 py-1 text-xs font-semibold hover:bg-paper"
+        className="rounded-md border border-ink/20 bg-surface px-3 py-1 text-xs font-semibold hover:bg-ink/[0.05]"
       >
         Sign in again
       </button>
@@ -229,15 +285,15 @@ function SessionExpiryNotice({ onSignIn }) {
 function HardError({ error, onRetry }) {
   const detail = error?.response?.data?.detail;
   return (
-    <div className="tech-grid absolute inset-0 z-20 flex items-center justify-center bg-paper/80 p-6">
-      <Card ticks className="max-w-md text-center animate-fade-up" padding={24} role="alert">
+    <div className="absolute inset-0 z-20 flex items-center justify-center bg-paper/85 p-6">
+      <Card className="max-w-md text-center animate-fade-up" padding={24} role="alert">
         <p className="font-display text-lg font-semibold tracking-tight">Couldn't load risk data</p>
         <p className="mt-2 text-sm text-ink-soft">
           {typeof detail === 'string'
             ? detail
             : 'The AquaSignal server is unreachable. Your network or the service may be down.'}
         </p>
-        <Button className="mt-5" onClick={onRetry}>Try again</Button>
+        <Button className="mx-auto mt-5" onClick={onRetry}>Try again</Button>
       </Card>
     </div>
   );

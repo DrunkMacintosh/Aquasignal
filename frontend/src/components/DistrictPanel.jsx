@@ -10,6 +10,7 @@ import DistrictDetails from './panel/DistrictDetails.jsx';
 import MonthSnapshot from './panel/MonthSnapshot.jsx';
 import AdvisorPopout from './panel/AdvisorPopout.jsx';
 import HistoryPopout from './panel/HistoryPopout.jsx';
+import { X } from '@phosphor-icons/react';
 import { Button, MicroLabel } from './ui';
 
 export default function DistrictPanel({ selection, month, onClose }) {
@@ -64,18 +65,16 @@ export default function DistrictPanel({ selection, month, onClose }) {
         <span className="h-1 w-10 rounded-full bg-water/40" />
       </div>
 
-      <header className="tech-grid relative flex items-start justify-between gap-3 border-b border-ink/10 px-5 py-4">
-        <span
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-water/60 via-cyan/50 to-transparent"
-          aria-hidden="true"
-        />
+      <header className="relative flex items-start justify-between gap-3 border-b border-ink/12 px-5 py-4">
         <div className="min-w-0">
           <h2 id="panel-title" className="truncate font-display text-xl font-semibold leading-tight tracking-tight">
             {title}
           </h2>
-          <MicroLabel className="mt-1">{subtitle}</MicroLabel>
+          <MicroLabel className="mt-1 font-normal">{subtitle}</MicroLabel>
         </div>
-        <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close detail panel" className="shrink-0 !border-ink/10 !px-2.5 !py-1 text-lg leading-none">×</Button>
+        <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close detail panel" className="shrink-0 !p-1.5">
+          <X size={18} weight="bold" aria-hidden="true" />
+        </Button>
       </header>
 
       <div className="panel-scroll min-h-0 flex-1 overflow-y-auto">

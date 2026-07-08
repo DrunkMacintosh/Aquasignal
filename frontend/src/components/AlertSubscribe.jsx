@@ -109,7 +109,7 @@ export default function AlertSubscribe({ district }) {
       </p>
       {toggle.isError && (
         <p role="alert" className="mt-1.5 text-xs font-medium text-risk-critical">
-          Could not update the subscription — please try again.
+          Could not update the subscription. Please try again.
         </p>
       )}
     </div>

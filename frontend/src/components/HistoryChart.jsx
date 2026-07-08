@@ -131,7 +131,7 @@ export default function HistoryChart({ points, isLoading, onSelectMonth, animate
         </LineChart>
       </ResponsiveContainer>
       <figcaption className="mt-1 text-[11px] text-ink-soft">
-        Observed monthly risk, {formatMonth(firstMonth)} – {formatMonth(lastMonth)}.
+        Observed monthly risk, {formatMonth(firstMonth)} to {formatMonth(lastMonth)}.
         {onSelectMonth ? ' Click any month for its snapshot.' : ''} Any gaps mark unscored
         months; dashed lines mark the High and Critical thresholds.
       </figcaption>

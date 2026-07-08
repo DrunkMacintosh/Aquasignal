@@ -8,6 +8,7 @@ import {
   useDistrictPermeability,
   useDistrictSatellite,
 } from '../../api/hooks.js';
+import { Sparkle, ArrowRight } from '@phosphor-icons/react';
 import { trendFromHistory } from '../../lib/risk.js';
 import { adminUnitNoun } from '../../lib/adminUnits.js';
 import AlertSubscribe from '../AlertSubscribe.jsx';
@@ -50,7 +51,7 @@ export default function DistrictDetails({ name, onPlanWithAi, onSeeHistory }) {
         />
       ) : (
         <p className="text-sm text-ink-soft">
-          No risk scores for this {unitNoun} yet — its grid cells fall outside the satellite
+          No risk scores for this {unitNoun} yet. Its grid cells fall outside the satellite
           coverage (open water or sensor gaps). Raw observations may still appear below.
         </p>
       )}
@@ -60,9 +61,9 @@ export default function DistrictDetails({ name, onPlanWithAi, onSeeHistory }) {
           variant="secondary"
           fullWidth
           onClick={onPlanWithAi}
-          className="rounded-xl border-water/40 bg-water/10 text-water hover:bg-water/15"
+          className="border-water/40 bg-water/10 text-water hover:bg-water/15"
         >
-          <span aria-hidden="true">✦</span> Plan your water use with AI
+          <Sparkle size={16} weight="fill" aria-hidden="true" /> Plan your water use with AI
         </Button>
       )}
 
@@ -71,7 +72,7 @@ export default function DistrictDetails({ name, onPlanWithAi, onSeeHistory }) {
           <MicroLabel as="h3">6-month outlook ({unitNoun} average)</MicroLabel>
           {onSeeHistory && monthly.length > 0 && (
             <Button variant="secondary" size="sm" onClick={onSeeHistory} className="shrink-0">
-              See history <span aria-hidden="true">→</span>
+              See history <ArrowRight size={14} weight="bold" aria-hidden="true" />
             </Button>
           )}
         </div>
@@ -108,7 +109,7 @@ export default function DistrictDetails({ name, onPlanWithAi, onSeeHistory }) {
       </section>
 
       <section aria-label="Reports">
-        <SectionTitle>Reports for your supervisor</SectionTitle>
+        <SectionTitle>Reports to save or share</SectionTitle>
         <ExportButtons district={name} />
       </section>
 
